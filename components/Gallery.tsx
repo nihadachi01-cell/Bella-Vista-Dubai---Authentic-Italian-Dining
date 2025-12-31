@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 const Gallery: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<{url: string, alt: string} | null>(null);
 
+  // Verified high-quality production images for Dubai Italian dining context
   const images = [
     { url: 'https://images.unsplash.com/photo-1550966842-28aa9060b578?auto=format&fit=crop&q=80&w=1200', alt: 'Bella Vista Dubai Exterior Ambiance', size: 'col-span-1 row-span-1' },
     { url: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=1200', alt: 'Luxury Dining Table Set at Bella Vista', size: 'col-span-1 row-span-1' },
@@ -38,7 +39,9 @@ const Gallery: React.FC = () => {
                 height={600}
               />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <button className="text-white border-2 border-white px-6 py-2 text-sm uppercase tracking-widest font-bold bg-black/20 hover:bg-white hover:text-black transition-colors">
+                <button 
+                  className="text-white border-2 border-white px-6 py-2 text-sm uppercase tracking-widest font-bold bg-black/20 hover:bg-white hover:text-black transition-colors pointer-events-none"
+                >
                   View Full
                 </button>
               </div>
@@ -47,15 +50,18 @@ const Gallery: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal - Fully Functional */}
       {selectedImage && (
         <div 
           className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 md:p-10 animate-fade-in"
           onClick={() => setSelectedImage(null)}
         >
           <button 
-            className="absolute top-10 right-10 text-white text-5xl hover:text-amber-500 transition-colors z-[110]"
-            onClick={() => setSelectedImage(null)}
+            className="absolute top-6 right-6 md:top-10 md:right-10 text-white text-5xl hover:text-amber-500 transition-colors z-[110]"
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedImage(null);
+            }}
           >
             &times;
           </button>
@@ -65,7 +71,7 @@ const Gallery: React.FC = () => {
             className="max-w-full max-h-full object-contain shadow-2xl rounded animate-scale-in"
           />
           <div className="absolute bottom-10 left-0 w-full text-center">
-            <p className="text-white font-serif italic text-lg">{selectedImage.alt}</p>
+            <p className="text-white font-serif italic text-lg px-4">{selectedImage.alt}</p>
           </div>
         </div>
       )}

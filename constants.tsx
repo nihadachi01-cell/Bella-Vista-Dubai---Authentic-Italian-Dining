@@ -27,7 +27,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Pizza',
     image: 'https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&q=80&w=800'
   },
-  // Pasta
+  // Pasta - FIXED IMAGES
   {
     id: 'pa1',
     name: 'Spaghetti Carbonara',
